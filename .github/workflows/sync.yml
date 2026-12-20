@@ -38,6 +38,10 @@ concurrency:
 
 jobs:
   sync:
+    # Never in the template itself. It mirrors no forum: it is the setup that
+    # repositories made from it run. Without this, the template would archive
+    # the forum in config.env and fill up with that forum's posts.
+    if: github.repository != '0xB10C/discourse-mirror-template'
     runs-on: ubuntu-latest
     # A sync of a large site from scratch walks every post and downloads every
     # image, which takes a while. Nightly runs finish in minutes.
